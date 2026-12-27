@@ -1,0 +1,377 @@
+:root {
+  color-scheme: dark;
+  --page: #101722;
+  --panel: #151f2d;
+  --panel-raised: #202c3b;
+  --border: #2b3a4d;
+  --text: #edf2f8;
+  --muted: #9aa8b8;
+  --blue: #1684d1;
+  --blue-bright: #25a3f4;
+  --red-border: #713e4b;
+  --green: #42c98a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 390px;
+  min-width: 390px;
+  margin: 0;
+  padding: 12px;
+  background: var(--page);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-shell {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 22%);
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 100px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-icon {
+  display: grid;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 12px;
+  background: #263548;
+  color: #e1eaf5;
+}
+
+.brand-icon svg {
+  width: 42px;
+  height: 42px;
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brand-title-row h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+
+.version-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #29394c;
+  color: #d3deeb;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.brand-copy p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.app-content {
+  padding: 20px 22px 18px;
+}
+
+.status-card {
+  margin-bottom: 18px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--panel-raised);
+}
+
+.status-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.status-detail {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.privacy-notice {
+  margin: -6px 0 16px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgb(32 44 59 / 45%);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.privacy-notice p {
+  margin: 0;
+}
+
+.privacy-notice a {
+  color: #8fcaff;
+}
+
+.privacy-notice > a {
+  display: inline-block;
+  margin-top: 2px;
+  text-decoration: none;
+}
+
+.privacy-notice > a:hover {
+  text-decoration: underline;
+}
+
+.privacy-notice label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 7px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.privacy-notice input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+}
+
+button.start-button,
+button.cancel-button,
+button.download-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  margin: 0;
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+  transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+button.start-button {
+  width: 100%;
+  border: 1px solid #278bd0;
+  background: var(--blue);
+}
+
+button.start-button:hover:not(:disabled) {
+  border-color: var(--blue-bright);
+  background: #1176be;
+}
+
+button.start-button svg,
+button.download-button svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button.cancel-button {
+  border: 1px solid var(--red-border);
+  background: #202c3b;
+}
+
+button.cancel-button:hover:not(:disabled) {
+  border-color: #a44c5d;
+  background: #332b38;
+}
+
+button.download-button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: #dce5ef;
+}
+
+button.download-button:hover:not(:disabled) {
+  border-color: #4a627d;
+  background: #202c3b;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.progress-section {
+  margin-top: 24px;
+}
+
+.progress-section[hidden] {
+  display: none;
+}
+
+.progress-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.progress-heading strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.progress-heading span {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: #263446;
+  color: var(--blue-bright);
+}
+
+progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #263446;
+}
+
+progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1689df, #28a9f5);
+}
+
+progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1689df, #28a9f5);
+}
+
+.current-book,
+.summary {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.current-book {
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  color: #b7c3d1;
+}
+
+.error-list {
+  max-height: 120px;
+  margin: 8px 0 0;
+  padding-left: 18px;
+  overflow-y: auto;
+  color: #f0a3a8;
+  font-size: 12px;
+}
+
+.error-list li {
+  margin-bottom: 4px;
+}
+
+.app-footer {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.app-footer p {
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.popup-footer strong {
+  color: var(--text);
+}
+
+.github-link {
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.github-link:hover,
+.github-link:focus-visible {
+  color: #8fcaff;
+  text-decoration: underline;
+}
+
+.popup-footer p + p {
+  margin-top: 8px;
+}
+
+.coffee-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 0 15px;
+  border: 1px solid #e97862;
+  border-radius: 8px;
+  background: #d96552;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.coffee-button:hover,
+.coffee-button:focus-visible {
+  border-color: #ff9a79;
+  background: #bd4d3e;
+  color: #fff;
+  text-decoration: none;
+}

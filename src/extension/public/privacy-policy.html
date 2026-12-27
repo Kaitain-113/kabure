@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Política de Privacidade — Kaburé</title>
+    <style>
+      body {
+        max-width: 760px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #202124;
+        font: 16px/1.6 Arial, sans-serif;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.25;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Política de Privacidade do Kaburé</h1>
+      <p>Última atualização: 27 de dezembro de 2026.</p>
+
+      <h2>Responsável e contato</h2>
+      <p>
+        O Kaburé é disponibilizado por <strong>José Rubens Oliveira</strong>.
+        Para dúvidas ou solicitações sobre privacidade, entre em contato pelo e-mail
+        <a href="mailto:kabure.contato@gmail.com">kabure.contato@gmail.com</a>.
+      </p>
+
+      <h2>Dados acessados e finalidade</h2>
+      <p>
+        Ao abrir o popup, o Kaburé verifica localmente a URL da aba ativa para
+        habilitar a exportação somente na página da estante. Quando o usuário
+        autoriza e inicia uma exportação, a extensão acessa temporariamente:
+      </p>
+      <ul>
+        <li>
+          O identificador do usuário presente na URL e o cookie de sessão
+          <code>tokenClient</code>, usado para autenticar a solicitação da estante.
+        </li>
+        <li>
+          Os dados bibliográficos e da estante retornados pelo Skoob, como título,
+          autor, edição, editora, ano, páginas, status de leitura, avaliação e data
+          de conclusão.
+        </li>
+        <li>
+          As páginas dos livros no Skoob, consultadas para tentar obter ISBN-10,
+          ASIN e ISBN-13.
+        </li>
+      </ul>
+      <p>
+        Esses dados são usados exclusivamente para criar, a pedido do usuário, um
+        arquivo CSV compatível com a importação do Maratona App.
+      </p>
+
+      <h2>Como os dados são tratados e compartilhados</h2>
+      <p>
+        As solicitações são feitas pelo navegador diretamente aos servidores do
+        Skoob. O token é enviado no cabeçalho de autorização à API
+        <code>prd-api.skoob.com.br</code> para buscar a estante. As páginas de livros
+        são consultadas em <code>www.skoob.com.br</code> para localizar os
+        identificadores bibliográficos.
+      </p>
+      <p>
+        O Kaburé não opera um servidor para receber esses dados e não os envia ao
+        desenvolvedor, ao Maratona App, a anunciantes ou a serviços de análise.
+        O Skoob recebe as solicitações necessárias para fornecer sua API e suas
+        páginas, de acordo com os próprios termos e políticas do Skoob.
+      </p>
+      <p>
+        A extensão também exibe um link opcional para o Ko-fi. Se o usuário abrir
+        esse link, a navegação para o site do Ko-fi fica sujeita à política de
+        privacidade desse serviço. O Kaburé não inclui o token nem os dados da
+        estante nesse link.
+      </p>
+
+      <h2>Armazenamento e retenção</h2>
+      <p>
+        O Kaburé não grava o token, os dados da estante ou o CSV em armazenamento
+        persistente da extensão nem em um servidor próprio. Durante a exportação,
+        os dados e o CSV ficam temporariamente na memória do navegador para permitir
+        o acompanhamento da tarefa e o download. Essa memória é liberada quando o
+        documento de exportação é encerrado, por exemplo, ao fechar o Chrome ou
+        recarregar/desativar a extensão. Uma nova exportação substitui o CSV
+        temporário anterior.
+      </p>
+      <p>
+        Para não solicitar o consentimento em cada exportação, a extensão salva
+        localmente apenas a versão da política aceita. Essa preferência não inclui
+        o token nem os dados da estante. Desmarcar a caixa de consentimento remove
+        essa preferência; uma nova versão da política solicita nova confirmação.
+      </p>
+      <p>
+        Ao baixar o CSV, o navegador salva o arquivo conforme as configurações de
+        download do usuário. A partir daí, o usuário controla o arquivo e qualquer
+        compartilhamento ou importação posterior.
+      </p>
+
+      <h2>Segurança</h2>
+      <p>
+        As conexões com o Skoob usam HTTPS. O token é usado somente para autenticar
+        a consulta à API do Skoob, não é exibido na interface nem registrado
+        intencionalmente em logs. A extensão solicita acesso aos domínios do Skoob
+        necessários para consultar a estante e as páginas dos livros.
+      </p>
+
+      <h2>Permissões</h2>
+      <p>
+        A extensão usa acesso à aba ativa e injeção de script para identificar a
+        página da estante e ler o cookie de sessão após uma ação do usuário. Usa
+        também um documento offscreen para continuar a exportação após o popup ser
+        fechado e preparar o CSV. O acesso de rede é limitado aos domínios do Skoob
+        descritos acima.
+      </p>
+
+      <h2>Alterações e contato</h2>
+      <p>
+        Esta política poderá ser atualizada se as funcionalidades ou práticas de
+        tratamento de dados mudarem. A versão atualizada será publicada nesta
+        página com uma nova data de atualização. Para exercer direitos ou tirar
+        dúvidas, use o contato informado no início desta política.
+      </p>
+    </main>
+  </body>
+</html>

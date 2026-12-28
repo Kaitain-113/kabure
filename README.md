@@ -12,6 +12,8 @@ npm run lint
 npm run build
 ```
 
+O `npm install` instala o hook `pre-commit`, que executa testes, lint, typecheck e build antes de cada commit.
+
 Depois do build, carregue a pasta `dist/` em `chrome://extensions` usando o modo de desenvolvedor. Abra uma estante no Skoob, clique na extensão e inicie a exportação.
 
 ## Como funciona
